@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Barcode Generator</title>
+
+
+
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        primaryDark: '#4A49B8',
+                        secondary: '#6366F1',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444',
+                        dark: {
+                            bg: '#111827',
+                            card: '#1F2937',
+                            input: '#374151'
+                        },
+                        light: {
+                            bg: '#F9FAFB',
+                            card: '#FFFFFF',
+                            input: '#F3F4F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif']
+                    },
+                    boxShadow: {
+                        card: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                        'card-dark': '0 10px 15px -3px rgba(0, 0, 0, 0.25), 0 4px 6px -2px rgba(0, 0, 0, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .dark body {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.03'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, #5D5CDE 0%, #4A49B8 100%);
+        }
+        
+        .dark .header-gradient {
+            background: linear-gradient(135deg, #4A49B8 0%, #2A2980 100%);
+        }
+        
+        /* Animations and transitions */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .btn-hover {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-hover:active {
+            transform: translateY(0);
+        }
+        
+        /* Barcode container styling */
+        .barcode-container {
+            transition: all 0.3s ease;
+        }
+        
+        .barcode-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Loading animation */
+        .loading {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Tooltip styling */
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Color picker tooltips */
+        .color-tooltip {
+            position: absolute;
+            z-index: 10;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 10px;
+            display: none;
+        }
+        
+        /* Custom range slider styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        
+        .dark input[type="range"] {
+            background: #4b5563;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #5D5CDE;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Social media icons */
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        .facebook-icon:hover {
+            color: #4267B2;
+        }
+        
+        .twitter-icon:hover {
+            color: #1DA1F2;
+        }
+        
+        .whatsapp-icon:hover {
+            color: #25D366;
+        }
+        
+        /* Hide download button in the rendered SVG */
+        #barcode a {
+            display: none;
+        }
+        
+        /* Header image and text shadow styling */
+        .shadow-text {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* QR code button styling */
+        .qr-code-btn {
+            background: linear-gradient(135deg, #5D5CDE 0%, #4A49B8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .qr-code-btn:hover {
+            background: linear-gradient(135deg, #4A49B8 0%, #3A3998 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg min-h-screen font-sans transition-colors duration-300">
+    <!-- Header with separate image and text sections -->
+    <header>
+        <!-- Header image at the top - displaying at original size -->
+        <div class="header-image relative overflow-hidden shadow-lg flex justify-center bg-gray-50 dark:bg-gray-800">
+            <img src="http://portfolio.paymentbridgebd.com/wp-content/uploads/2025/04/4B724BF8-F5EB-43A8-80E2-56BCE3DD319D.jpeg" alt="Header" class="max-w-full">
+        </div>
+        
+        <!-- Header text below the image with small gap -->
+        <div class="header-gradient py-8 px-4 text-center shadow-md">
+            <h1 class="text-3xl md:text-4xl font-bold text-white font-display shadow-text">
+                <i class="fas fa-barcode mr-2"></i>Professional Barcode Generator
+            </h1>
+            <p class="text-white text-opacity-90 mt-2 shadow-text max-w-2xl mx-auto">Create high-quality barcodes for your business needs</p>
+        </div>
+    </header>
+    
+    <div class="container mx-auto px-4 md:px-8 pb-12 mt-8">
+        
+        <div class="bg-light-card dark:bg-dark-card rounded-xl shadow-card dark:shadow-card-dark overflow-hidden">
+            <div class="p-6 md:p-8 lg:p-10">
+                <div class="lg:flex lg:space-x-8">
+                    <!-- Left side - Input form -->
+                    <div class="lg:w-1/2 space-y-5">
+                        <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">
+                            <i class="fas fa-pen-to-square mr-2 text-primary"></i>Barcode Details
+                        </h2>
+                        
+                        <div>
+                            <label for="barcodeFormat" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Barcode Format
+                                <span class="tooltip ml-1">
+                                    <i class="fas fa-circle-info text-primary text-sm"></i>
+                                    <span class="tooltip-text text-xs">Select the appropriate format for your barcode use case.</span>
+                                </span>
+                            </label>
+                            <div class="relative">
+                                <select id="barcodeFormat" class="w-full px-4 py-3 text-base border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-white dark:bg-dark-input text-gray-800 dark:text-white appearance-none transition-colors duration-300">
+                                    <option value="auto">Auto-detect Format</option>
+                                    <option value="CODE128">Code 128 (General Purpose)</option>
+                                    <option value="EAN13">EAN-13 (Product Codes)</option>
+                                    <option value="EAN8">EAN-8 (Shortened Product Codes)</option>
+                                    <option value="UPC">UPC (Universal Product Code)</option>
+                                    <option value="ISBN">ISBN (Books)</option>
+                                    <option value="CODE39">Code 39 (Industrial/Logistics)</option>
+                                    <option value="ITF14">ITF-14 (Packaging Levels)</option>
+                                    <option value="MSI">MSI (Inventory Management)</option>
+                                    <option value="pharmacode">Pharmacode (Pharmaceutical)</option>
+                                    <option value="codabar">Codabar (Libraries/Blood Banks)</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-700 dark:text-gray-300">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <p id="formatHelp" class="mt-2 text-sm text-gray-500 dark:text-gray-400"></p>
+                        </div>
+
+                        <div>
+                            <label for="productName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Product Name
+                            </label>
+                            <input type="text" id="productName" class="w-full px-4 py-3 text-base border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-white dark:bg-dark-input text-gray-800 dark:text-white transition-colors duration-300" placeholder="Enter product name (optional)">
+                        </div>
+
+                        <div>
+                            <label for="barcodeData" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Barcode Data
+                                <span class="required text-danger">*</span>
+                            </label>
+                            <input type="text" id="barcodeData" class="w-full px-4 py-3 text-base border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-white dark:bg-dark-input text-gray-800 dark:text-white transition-colors duration-300" placeholder="Enter your barcode data">
+                            <p id="validationMessage" class="mt-2 text-sm text-danger hidden"></p>
+                        </div>
+                        
+                        <!-- Advanced Options -->
+                        <div class="pt-4">
+                            <div class="flex items-center mb-4">
+                                <h3 class="text-lg font-medium text-gray-800 dark:text-white">
+                                    <i class="fas fa-sliders mr-2 text-primary"></i>Customization
+                                </h3>
+                                <button id="toggleAdvancedBtn" class="ml-auto text-primary hover:text-primary-dark text-sm flex items-center">
+                                    <span id="advancedBtnText">Show options</span>
+                                    <i id="advancedIcon" class="fas fa-chevron-down ml-1 transition-transform duration-300"></i>
+                                </button>
+                            </div>
+                            
+                            <div id="advancedOptions" class="space-y-4 hidden">
+                                <!-- Barcode Width -->
+                                <div>
+                                    <label for="barcodeWidth" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Bar Width <span id="widthValue">2</span>
+                                    </label>
+                                    <input type="range" id="barcodeWidth" min="1" max="5" step="0.5" value="2" class="w-full">
+                                </div>
+
+                                <!-- Barcode Height -->
+                                <div>
+                                    <label for="barcodeHeight" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                        Bar Height <span id="heightValue">100</span>px
+                                    </label>
+                                    <input type="range" id="barcodeHeight" min="50" max="200" step="10" value="100" class="w-full">
+                                </div>
+                                
+                                <!-- Color Options -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                            Bar Color
+                                        </label>
+                                        <div class="relative">
+                                            <div id="barcodeColor" class="h-10 w-full rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-between px-3 cursor-pointer">
+                                                <span id="barcodeColorText" class="text-gray-800 dark:text-white"></span>
+                                                <div id="barcodeColorPreview" class="w-6 h-6 rounded-full" style="background-color: #000000;"></div>
+                                            </div>
+                                            <div id="barcodeColorPicker" class="color-tooltip dark:bg-dark-card dark:border dark:border-gray-600">
+                                                <input type="color" id="barcodeColorInput" value="#000000" class="w-full h-8 cursor-pointer">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                            Background
+                                        </label>
+                                        <div class="relative">
+                                            <div id="backgroundColor" class="h-10 w-full rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-between px-3 cursor-pointer">
+                                                <span id="backgroundColorText" class="text-gray-800 dark:text-white"></span>
+                                                <div id="backgroundColorPreview" class="w-6 h-6 rounded-full border border-gray-300 dark:border-gray-600" style="background-color: transparent;"></div>
+                                            </div>
+                                            <div id="backgroundColorPicker" class="color-tooltip dark:bg-dark-card dark:border dark:border-gray-600">
+                                                <input type="color" id="backgroundColorInput" value="#ffffff" class="w-full h-8 cursor-pointer">
+                                                <div class="flex items-center mt-2">
+                                                    <input type="checkbox" id="transparentBg" class="mr-2">
+                                                    <label for="transparentBg" class="text-sm text-gray-700 dark:text-gray-300">Transparent</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Display Text Option -->
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="displayText" class="mr-2 h-5 w-5 text-primary focus:ring-primary rounded" checked>
+                                    <label for="displayText" class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                        Show barcode text
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Generate Button -->
+                        <div class="mt-6">
+                            <button id="generateBarcodeBtn" class="w-full px-6 py-3 bg-primary text-white rounded-lg hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200 flex items-center justify-center btn-hover">
+                                <i class="fas fa-wand-magic-sparkles mr-2"></i>
+                                Generate Barcode
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right side - Barcode preview -->
+                    <div class="lg:w-1/2 mt-10 lg:mt-0">
+                        <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">
+                            <i class="fas fa-eye mr-2 text-primary"></i>Barcode Preview
+                        </h2>
+                        
+                        <div id="previewPlaceholder" class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-8 flex flex-col items-center justify-center h-64 text-center">
+                            <i class="fas fa-barcode text-4xl text-gray-400 dark:text-gray-500 mb-4"></i>
+                            <p class="text-gray-500 dark:text-gray-400">Enter data and click "Generate Barcode" to see your barcode here</p>
+                        </div>
+                        
+                        <!-- Barcode Display Area -->
+                        <div id="barcodeDisplayArea" class="flex justify-center mt-6 hidden">
+                            <div class="barcode-container bg-white dark:bg-dark-input p-6 rounded-xl border border-gray-200 dark:border-gray-600 inline-block transition-colors duration-300 w-full">
+                                <div id="barcodeDetails">
+                                    <p id="productText" class="text-gray-800 dark:text-white font-semibold mb-1 text-center"></p>
+                                </div>
+                                <div class="flex justify-center">
+                                    <svg id="barcode"></svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div id="actionButtons" class="mt-6 grid grid-cols-2 gap-4 hidden">
+                            <button id="downloadBtn" class="px-4 py-3 bg-success dark:bg-success text-white rounded-lg hover:bg-green-700 dark:hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200 flex items-center justify-center btn-hover">
+                                <i class="fas fa-download mr-2"></i>
+                                Download
+                            </button>
+                            
+                            <button id="copyBtn" class="px-4 py-3 bg-secondary text-white rounded-lg hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors duration-200 flex items-center justify-center btn-hover">
+                                <i class="fas fa-copy mr-2"></i>
+                                Copy Image
+                            </button>
+                        </div>
+                        
+                        <!-- Download/Copy Status -->
+                        <div id="actionStatus" class="mt-4 text-center hidden">
+                            <p id="statusMessage" class="text-sm font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QR Code Tool Link -->
+        <div class="mt-12 text-center">
+            <a href="https://portfolio.paymentbridgebd.com/qr-code.html" target="_blank" class="inline-flex items-center justify-center px-8 py-4 rounded-lg qr-code-btn text-white shadow-lg">
+                <i class="fas fa-qrcode text-2xl mr-3"></i>
+                <span class="text-lg font-medium">Try Our Professional QR Code Generator</span>
+                <i class="fas fa-arrow-right ml-3"></i>
+            </a>
+        </div>
+        
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-800 py-6 mt-12 border-t border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-600 dark:text-gray-300 text-sm">
+                        <i class="far fa-copyright"></i> <span id="currentYear"></span> | All Rights Reserved by 
+                        <a href="https://Portfolio.paymentbridgebd.com" class="text-primary hover:underline font-medium transition-colors duration-300" target="_blank" rel="noopener noreferrer">Saieed Rahman</a>
+                    </p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://facebook.com/sr.Maassum" class="text-gray-500 hover:text-primary facebook-icon social-icon transition-colors duration-300" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://twitter.com/fstd_solu10" class="text-gray-500 hover:text-primary twitter-icon social-icon transition-colors duration-300" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="https://wa.me/+974-66489944" class="text-gray-500 hover:text-primary whatsapp-icon social-icon transition-colors duration-300" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JsBarcode Library -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Dark mode detection and handling
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Format help texts
+        const formatHelpTexts = {
+            EAN13: "Enter 12 or 13 digits (the last digit is a check digit)",
+            EAN8: "Enter 7 or 8 digits (the last digit is a check digit)",
+            UPC: "Enter 11 or 12 digits (the last digit is a check digit)",
+            ISBN: "Enter 9 digits + check digit (ISBN-10) or 13 digits (ISBN-13)",
+            ITF14: "Enter 14 digits",
+            CODE39: "Enter numbers, uppercase letters, and special characters (- . $ / + % space)",
+            MSI: "Enter numbers only",
+            pharmacode: "Enter a number between 3 and 131070",
+            codabar: "Enter numbers and special characters (- $ : / . +)",
+            CODE128: "Enter any text or numbers",
+            auto: "Enter data for automatic format detection"
+        };
+
+        // Format validators
+        const formatValidators = {
+            EAN13: (data) => /^\d{12,13}$/.test(data),
+            EAN8: (data) => /^\d{7,8}$/.test(data),
+            UPC: (data) => /^\d{11,12}$/.test(data),
+            ISBN: (data) => /^(?:\d{9}[\dX]|\d{13})$/.test(data),
+            ITF14: (data) => /^\d{14}$/.test(data),
+            pharmacode: (data) => !isNaN(data) && Number(data) >= 3 && Number(data) <= 131070,
+            codabar: (data) => /^[0-9\-$:\/+.]+$/.test(data),
+            MSI: (data) => /^\d+$/.test(data),
+            CODE39: (data) => /^[0-9A-Z\-.$\/+%\s]+$/.test(data),
+            CODE128: () => true
+        };
+
+        // Auto-detect format based on input
+        function detectFormat(data) {
+            if (/^\d{12,13}$/.test(data)) return "EAN13";
+            if (/^\d{7,8}$/.test(data)) return "EAN8";
+            if (/^\d{11,12}$/.test(data)) return "UPC";
+            if (/^(?:\d{9}[\dX]|\d{13})$/.test(data)) return "ISBN";
+            if (/^\d{14}$/.test(data)) return "ITF14";
+            if (/^[0-9\-$:\/+.]+$/.test(data)) return "codabar";
+            if (/^\d+$/.test(data)) return "MSI";
+            if (/^[0-9A-Z\-.$\/+%\s]+$/.test(data)) return "CODE39";
+            return "CODE128";
+        }
+
+        // Validate input based on format
+        function validateInput(data, format) {
+            if (format === "auto") {
+                // For auto format, we'll always generate a barcode
+                return true;
+            }
+            return formatValidators[format] ? formatValidators[format](data) : true;
+        }
+
+        // Initialize UI components
+        function initUI() {
+            // Advanced options toggle
+            const toggleAdvancedBtn = document.getElementById("toggleAdvancedBtn");
+            const advancedOptions = document.getElementById("advancedOptions");
+            const advancedIcon = document.getElementById("advancedIcon");
+            const advancedBtnText = document.getElementById("advancedBtnText");
+            
+            toggleAdvancedBtn.addEventListener("click", () => {
+                advancedOptions.classList.toggle("hidden");
+                advancedIcon.classList.toggle("transform");
+                advancedIcon.classList.toggle("rotate-180");
+                advancedBtnText.textContent = advancedOptions.classList.contains("hidden") ? "Show options" : "Hide options";
+            });
+            
+            // Range slider value displays
+            const barcodeWidth = document.getElementById("barcodeWidth");
+            const widthValue = document.getElementById("widthValue");
+            barcodeWidth.addEventListener("input", () => {
+                widthValue.textContent = barcodeWidth.value;
+            });
+            
+            const barcodeHeight = document.getElementById("barcodeHeight");
+            const heightValue = document.getElementById("heightValue");
+            barcodeHeight.addEventListener("input", () => {
+                heightValue.textContent = barcodeHeight.value;
+            });
+            
+            // Color picker handling
+            initColorPickers();
+        }
+        
+        // Handle color pickers
+        function initColorPickers() {
+            // Barcode color picker
+            const barcodeColor = document.getElementById("barcodeColor");
+            const barcodeColorPicker = document.getElementById("barcodeColorPicker");
+            const barcodeColorInput = document.getElementById("barcodeColorInput");
+            const barcodeColorPreview = document.getElementById("barcodeColorPreview");
+            const barcodeColorText = document.getElementById("barcodeColorText");
+            
+            barcodeColorText.textContent = document.documentElement.classList.contains('dark') ? "#FFFFFF" : "#000000";
+            barcodeColorInput.value = document.documentElement.classList.contains('dark') ? "#FFFFFF" : "#000000";
+            barcodeColorPreview.style.backgroundColor = document.documentElement.classList.contains('dark') ? "#FFFFFF" : "#000000";
+            
+            barcodeColor.addEventListener("click", (e) => {
+                e.stopPropagation();
+                barcodeColorPicker.style.display = "block";
+                backgroundColorPicker.style.display = "none";
+            });
+            
+            barcodeColorInput.addEventListener("input", () => {
+                const color = barcodeColorInput.value;
+                barcodeColorPreview.style.backgroundColor = color;
+                barcodeColorText.textContent = color.toUpperCase();
+            });
+            
+            // Background color picker
+            const backgroundColor = document.getElementById("backgroundColor");
+            const backgroundColorPicker = document.getElementById("backgroundColorPicker");
+            const backgroundColorInput = document.getElementById("backgroundColorInput");
+            const backgroundColorPreview = document.getElementById("backgroundColorPreview");
+            const backgroundColorText = document.getElementById("backgroundColorText");
+            const transparentBg = document.getElementById("transparentBg");
+            
+            backgroundColorText.textContent = document.documentElement.classList.contains('dark') ? "#374151" : "#FFFFFF";
+            backgroundColorInput.value = document.documentElement.classList.contains('dark') ? "#374151" : "#FFFFFF";
+            backgroundColorPreview.style.backgroundColor = document.documentElement.classList.contains('dark') ? "#374151" : "#FFFFFF";
+            
+            backgroundColor.addEventListener("click", (e) => {
+                e.stopPropagation();
+                backgroundColorPicker.style.display = "block";
+                barcodeColorPicker.style.display = "none";
+            });
+            
+            backgroundColorInput.addEventListener("input", () => {
+                const color = backgroundColorInput.value;
+                transparentBg.checked = false;
+                backgroundColorPreview.style.backgroundColor = color;
+                backgroundColorText.textContent = color.toUpperCase();
+            });
+            
+            transparentBg.addEventListener("change", () => {
+                if (transparentBg.checked) {
+                    backgroundColorPreview.style.backgroundColor = "transparent";
+                    backgroundColorText.textContent = "Transparent";
+                } else {
+                    const color = backgroundColorInput.value;
+                    backgroundColorPreview.style.backgroundColor = color;
+                    backgroundColorText.textContent = color.toUpperCase();
+                }
+            });
+            
+            // Close pickers when clicking outside
+            document.addEventListener("click", () => {
+                barcodeColorPicker.style.display = "none";
+                backgroundColorPicker.style.display = "none";
+            });
+            
+            barcodeColorPicker.addEventListener("click", (e) => e.stopPropagation());
+            backgroundColorPicker.addEventListener("click", (e) => e.stopPropagation());
+        }
+
+        // Generate barcode with validation
+        function generateBarcode() {
+            const data = document.getElementById("barcodeData").value.trim();
+            const productName = document.getElementById("productName").value.trim();
+            const formatSelect = document.getElementById("barcodeFormat");
+            const selectedFormat = formatSelect.value;
+            const validationMessage = document.getElementById("validationMessage");
+            const productText = document.getElementById("productText");
+            const barcodeElement = document.getElementById("barcode");
+            const barcodeDisplayArea = document.getElementById("barcodeDisplayArea");
+            const previewPlaceholder = document.getElementById("previewPlaceholder");
+            const actionButtons = document.getElementById("actionButtons");
+            const actionStatus = document.getElementById("actionStatus");
+            
+            // Get customization options
+            const width = parseFloat(document.getElementById("barcodeWidth").value);
+            const height = parseInt(document.getElementById("barcodeHeight").value);
+            const displayText = document.getElementById("displayText").checked;
+            const lineColor = document.getElementById("barcodeColorText").textContent;
+            const backgroundColor = document.getElementById("transparentBg").checked ? 
+                "transparent" : document.getElementById("backgroundColorText").textContent;
+
+            // Hide any previous validation messages and action status
+            validationMessage.classList.add('hidden');
+            actionStatus.classList.add('hidden');
+
+            if (!data) {
+                validationMessage.textContent = "Please enter barcode data";
+                validationMessage.classList.remove('hidden');
+                return;
+            }
+
+            const actualFormat = selectedFormat === "auto" ? detectFormat(data) : selectedFormat;
+
+            // Validate input format
+            if (!validateInput(data, actualFormat)) {
+                validationMessage.textContent = `Invalid input for ${actualFormat} format. ${formatHelpTexts[actualFormat]}`;
+                validationMessage.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                // Update product name display
+                productText.textContent = productName || '';
+                
+                // Clear previous barcode
+                barcodeElement.innerHTML = '';
+
+                // Generate new barcode
+                JsBarcode("#barcode", data, {
+                    format: actualFormat,
+                    displayValue: displayText,
+                    lineColor: lineColor,
+                    width: width,
+                    height: height,
+                    margin: 10,
+                    background: backgroundColor,
+                    fontSize: 16,
+                    font: "Inter, system-ui",
+                    textMargin: 8
+                });
+
+                // Show barcode display and action buttons, hide placeholder
+                barcodeDisplayArea.classList.remove('hidden');
+                previewPlaceholder.classList.add('hidden');
+                actionButtons.classList.remove('hidden');
+                
+                // Add fade-in animation
+                barcodeDisplayArea.classList.add('fade-in');
+                
+            } catch (e) {
+                validationMessage.textContent = 'Error generating barcode: ' + e.message;
+                validationMessage.classList.remove('hidden');
+                
+                // Hide barcode display and action buttons, show placeholder
+                barcodeDisplayArea.classList.add('hidden');
+                previewPlaceholder.classList.remove('hidden');
+                actionButtons.classList.add('hidden');
+            }
+        }
+        
+        // Download barcode as image with high quality
+        function downloadBarcode() {
+            const downloadBtn = document.getElementById("downloadBtn");
+            const statusMessage = document.getElementById("statusMessage");
+            const actionStatus = document.getElementById("actionStatus");
+            const svg = document.getElementById("barcode");
+            const productName = document.getElementById("productName").value.trim();
+            const barcodeData = document.getElementById("barcodeData").value.trim();
+            const formatSelect = document.getElementById("barcodeFormat");
+            const actualFormat = formatSelect.value === "auto" ? detectFormat(barcodeData) : formatSelect.value;
+            
+            // Show loading state
+            const originalBtnContent = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<div class="loading"></div>';
+            downloadBtn.disabled = true;
+            
+            try {
+                // Convert SVG to canvas with higher resolution for better quality
+                const svgData = new XMLSerializer().serializeToString(svg);
+                
+                // Create a high-resolution canvas (4x the display size)
+                const scale = 4; // Scaling factor for high resolution
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                
+                // Create image from SVG
+                const img = new Image();
+                const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+                const url = URL.createObjectURL(svgBlob);
+                
+                img.onload = function() {
+                    // Get SVG dimensions
+                    const svgWidth = img.width;
+                    const svgHeight = img.height;
+                    
+                    // Set canvas dimensions with scaling for high resolution
+                    const extraHeight = productName ? 30 : 10;
+                    canvas.width = svgWidth * scale;
+                    canvas.height = (svgHeight + extraHeight) * scale;
+                    
+                    // Scale the context for higher resolution
+                    ctx.scale(scale, scale);
+                    
+                    // Fill background
+                    const backgroundColor = document.getElementById("transparentBg").checked ? 
+                        "transparent" : document.getElementById("backgroundColorText").textContent;
+                    
+                    ctx.fillStyle = backgroundColor;
+                    ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale);
+                    
+                    // Add product name if present - with less spacing
+                    if (productName) {
+                        ctx.font = "bold 16px Inter, system-ui";
+                        ctx.fillStyle = document.getElementById("barcodeColorText").textContent;
+                        ctx.textAlign = "center";
+                        ctx.fillText(productName, svgWidth / 2, 20);
+                    }
+                    
+                    // Draw barcode - position it just below the product name
+                    ctx.drawImage(img, 0, productName ? 25 : 5);
+                    
+                    // Create downloadable image - using high quality settings
+                    canvas.toBlob((blob) => {
+                        const imgUrl = URL.createObjectURL(blob);
+                        
+                        // Create download link
+                        const downloadLink = document.createElement("a");
+                        downloadLink.href = imgUrl;
+                        downloadLink.download = `barcode-${actualFormat}-${productName || barcodeData || 'generated'}.png`;
+                        
+                        // Trigger download
+                        document.body.appendChild(downloadLink);
+                        downloadLink.click();
+                        document.body.removeChild(downloadLink);
+                        
+                        // Clean up
+                        URL.revokeObjectURL(imgUrl);
+                        URL.revokeObjectURL(url);
+                        
+                        // Show success message
+                        actionStatus.classList.remove('hidden');
+                        statusMessage.textContent = "High-quality barcode successfully downloaded!";
+                        statusMessage.className = "text-sm font-medium text-success dark:text-green-400";
+                        
+                        // Reset button state
+                        downloadBtn.innerHTML = originalBtnContent;
+                        downloadBtn.disabled = false;
+                    }, 'image/png', 1.0); // Use maximum quality (1.0)
+                };
+                
+                img.onerror = function() {
+                    throw new Error("Failed to load SVG image");
+                };
+                
+                img.src = url;
+                
+            } catch (error) {
+                console.error("Download error:", error);
+                
+                // Show error message
+                actionStatus.classList.remove('hidden');
+                statusMessage.textContent = "Failed to download barcode. Please try again.";
+                statusMessage.className = "text-sm font-medium text-danger dark:text-red-400";
+                
+                // Reset button state
+                downloadBtn.innerHTML = originalBtnContent;
+                downloadBtn.disabled = false;
+            }
+        }
+        
+        // Copy barcode to clipboard with improved quality
+        function copyBarcodeToClipboard() {
+            const copyBtn = document.getElementById("copyBtn");
+            const statusMessage = document.getElementById("statusMessage");
+            const actionStatus = document.getElementById("actionStatus");
+            const svg = document.getElementById("barcode");
+            
+            // Show loading state
+            const originalBtnContent = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<div class="loading"></div>';
+            copyBtn.disabled = true;
+            
+            try {
+                // Convert SVG to canvas with higher resolution for better quality
+                const svgData = new XMLSerializer().serializeToString(svg);
+                const scale = 2; // Scaling factor for high resolution
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                
+                // Create image from SVG
+                const img = new Image();
+                const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+                const url = URL.createObjectURL(svgBlob);
+                
+                img.onload = function() {
+                    // Set canvas dimensions with scaling for high resolution
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    
+                    // Scale the context for higher resolution
+                    ctx.scale(scale, scale);
+                    
+                    // Fill background
+                    const backgroundColor = document.getElementById("transparentBg").checked ? 
+                        "transparent" : document.getElementById("backgroundColorText").textContent;
+                    
+                    ctx.fillStyle = backgroundColor;
+                    ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale);
+                    
+                    // Draw barcode
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Get image data as blob with high quality
+                    canvas.toBlob(async (blob) => {
+                        try {
+                            // Create a new ClipboardItem
+                            const clipboardItem = new ClipboardItem({ "image/png": blob });
+                            
+                            // Write to clipboard
+                            await navigator.clipboard.write([clipboardItem]);
+                            
+                            // Show success message
+                            actionStatus.classList.remove('hidden');
+                            statusMessage.textContent = "High-quality barcode copied to clipboard!";
+                            statusMessage.className = "text-sm font-medium text-success dark:text-green-400";
+                        } catch (err) {
+                            console.error("Clipboard write error:", err);
+                            
+                            // Show error message
+                            actionStatus.classList.remove('hidden');
+                            statusMessage.textContent = "Failed to copy barcode. Try downloading instead.";
+                            statusMessage.className = "text-sm font-medium text-danger dark:text-red-400";
+                        } finally {
+                            // Reset button state
+                            copyBtn.innerHTML = originalBtnContent;
+                            copyBtn.disabled = false;
+                            
+                            // Clean up
+                            URL.revokeObjectURL(url);
+                        }
+                    }, 'image/png', 1.0); // Use maximum quality (1.0)
+                };
+                
+                img.onerror = function() {
+                    throw new Error("Failed to load SVG image");
+                };
+                
+                img.src = url;
+                
+            } catch (error) {
+                console.error("Copy error:", error);
+                
+                // Show error message
+                actionStatus.classList.remove('hidden');
+                statusMessage.textContent = "Failed to copy barcode. Try downloading instead.";
+                statusMessage.className = "text-sm font-medium text-danger dark:text-red-400";
+                
+                // Reset button state
+                copyBtn.innerHTML = originalBtnContent;
+                copyBtn.disabled = false;
+            }
+        }
+
+        // Show format help text when format changes
+        function updateFormatHelp() {
+            const formatSelect = document.getElementById("barcodeFormat").value;
+            const formatHelp = document.getElementById("formatHelp");
+            
+            formatHelp.textContent = formatHelpTexts[formatSelect] || "";
+            
+            // Validate current input when format changes
+            validateCurrentInput();
+        }
+
+        // Validate input as user types
+        function validateCurrentInput() {
+            const data = document.getElementById("barcodeData").value.trim();
+            const formatSelect = document.getElementById("barcodeFormat").value;
+            const validationMessage = document.getElementById("validationMessage");
+            
+            if (!data) {
+                validationMessage.classList.add('hidden');
+                return;
+            }
+            
+            const actualFormat = formatSelect === "auto" ? detectFormat(data) : formatSelect;
+            
+            if (!validateInput(data, actualFormat)) {
+                validationMessage.textContent = `Invalid input for ${actualFormat} format. ${formatHelpTexts[actualFormat]}`;
+                validationMessage.classList.remove('hidden');
+            } else {
+                validationMessage.classList.add('hidden');
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener("DOMContentLoaded", function() {
+            // Initialize UI components
+            initUI();
+            
+            const generateBarcodeBtn = document.getElementById("generateBarcodeBtn");
+            const downloadBtn = document.getElementById("downloadBtn");
+            const copyBtn = document.getElementById("copyBtn");
+            const barcodeFormatSelect = document.getElementById("barcodeFormat");
+            const barcodeDataInput = document.getElementById("barcodeData");
+            
+            // Button click events
+            generateBarcodeBtn.addEventListener("click", generateBarcode);
+            downloadBtn.addEventListener("click", downloadBarcode);
+            copyBtn.addEventListener("click", copyBarcodeToClipboard);
+            
+            // Format change event
+            barcodeFormatSelect.addEventListener("change", updateFormatHelp);
+            
+            // Real-time validation as user types
+            barcodeDataInput.addEventListener("input", validateCurrentInput);
+            
+            // Generate barcode on Enter key in input fields
+            barcodeDataInput.addEventListener("keyup", function(event) {
+                if (event.key === "Enter") {
+                    generateBarcode();
+                }
+            });
+            
+            document.getElementById("productName").addEventListener("keyup", function(event) {
+                if (event.key === "Enter") {
+                    generateBarcode();
+                }
+            });
+            
+            // Customization options change events
+            const customizationInputs = [
+                document.getElementById("barcodeWidth"),
+                document.getElementById("barcodeHeight"),
+                document.getElementById("displayText"),
+                document.getElementById("barcodeColorInput"),
+                document.getElementById("backgroundColorInput"),
+                document.getElementById("transparentBg")
+            ];
+            
+            customizationInputs.forEach(input => {
+                input.addEventListener("change", () => {
+                    // If barcode is already displayed, update it
+                    if (!document.getElementById("barcodeDisplayArea").classList.contains("hidden")) {
+                        generateBarcode();
+                    }
+                });
+            });
+            
+            // Initialize format help
+            updateFormatHelp();
+            
+            // Set focus to barcode data input
+            barcodeDataInput.focus();
+        });
+    </script>
+</body>
+</html>
